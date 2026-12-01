@@ -1,0 +1,51 @@
+
+name: Publicar MagaVision
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar site
+        run: |
+          mkdir publicacao
+          cp supabase-mvp/site/index.html publicacao/
+          cp supabase-mvp/site/style.css publicacao/
+          cp supabase-mvp/site/app.js publicacao/
+          cp supabase-mvp/site/api.js publicacao/
+          cp supabase-mvp/site/config.js publicacao/
+          touch publicacao/.nojekyll
+
+      - name: Enviar arquivos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publicacao
+
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
