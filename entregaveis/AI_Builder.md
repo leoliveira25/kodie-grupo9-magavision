@@ -1,0 +1,5 @@
+# AI Builder — prompt mestre proposto
+
+> Construa no Lovable uma central acadêmica de trocas e devoluções para empresa fictícia MagaVision, com área cliente e SAC. Permita criar solicitação validada, gerar protocolo único, consultar com protocolo e contato fictício, buscar/filtrar no SAC e atualizar status. Use banco persistente no servidor e histórico automático a cada atualização; controle acesso do SAC no servidor. Exiba mensagens claras, interface responsiva e aviso de uso exclusivo de dados fictícios. Não exponha segredos, não simule integração como real, e inclua testes positivos/negativos. Preserve código e histórico existente; altere banco e arquivos gerados pelo editor Lovable. Informe o que foi implementado, os arquivos afetados, como validar e limitações.
+
+Este prompt é proposta para concluir lacunas, não histórico de execução. Recuperar o histórico real do Lovable e preencher o Prompt Log do README: autor, data, prompt literal, objetivo, resultado, correção e evidência. Mínimo cinco prompts reais, um por integrante. Não criar contribuições fictícias.
