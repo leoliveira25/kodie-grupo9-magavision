@@ -13,17 +13,17 @@ permissions:
   pages: write
   id-token: write
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
     steps:
       - name: Baixar projeto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: develop
 
@@ -32,20 +32,35 @@ jobs:
 
       - name: Preparar site
         run: |
-          mkdir publicacao
+          mkdir -p publicacao
           cp supabase-mvp/site/index.html publicacao/
           cp supabase-mvp/site/style.css publicacao/
           cp supabase-mvp/site/app.js publicacao/
           cp supabase-mvp/site/api.js publicacao/
           cp supabase-mvp/site/config.js publicacao/
           touch publicacao/.nojekyll
+          ls -la publicacao
+          test -s publicacao/index.html
 
-      - name: Enviar arquivos
-        uses: actions/upload-pages-artifact@v3
+      - name: Enviar arquivos do site
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: publicacao
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+
 
