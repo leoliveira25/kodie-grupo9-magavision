@@ -1,6 +1,5 @@
 ## MagaVision — Central de Trocas e Devoluções
-- Integrantes: Integrante
-Função: 
+- Integrantes:
 Layonel - PO
 Weridiana - QA
 Gabriel Gomes - UI-UX
