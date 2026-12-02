@@ -54,12 +54,10 @@ Os resultados demonstram o funcionamento dos controles avaliados, sem representa
 - [Documentação do projeto](docs/)
 - [Entregáveis por função](entregaveis/)
 - [Modelos de registros individuais](registros-individuais/)
-- (Link do site) (https://leoliveira25.github.io/kodie-grupo9-magavision/) 
 
 ### Demonstração
 
-**Link público do MVP:** publicação pendente.
-
+**Link público do MVP:** https://leoliveira25.github.io/kodie-grupo9-magavision/
 ### Considerações finais
 
 O MagaVision demonstra como a tecnologia pode contribuir para a organização de processos de pós-venda, integrando interfaces digitais, banco de dados, automações e controles de acesso.
